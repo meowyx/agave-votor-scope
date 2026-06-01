@@ -9,11 +9,11 @@ The budget the harness measures against, from Alpenglow v1.1 (Section 2,
 Definition 17, Table 10). The paper uses two delay symbols, and conflating them
 gives the wrong timeout:
 
-- `delta` (lowercase) = the actual network message delay, "about 80 ms". One
-  voting round = one delta. Drives common-case finalization. delta << Delta.
-- `Delta` (uppercase) = the conservative worst-case bound, "Delta ~ 400 ms", used
-  to size timeouts. The block time `Delta_block` is also 400 ms (Table 10), so
-  Delta and Delta_block coincide numerically but are different quantities.
+- **δ** (lowercase) = the actual network message delay, "about 80 ms". One voting
+  round = one δ. Drives common-case finalization. δ << Δ.
+- **Δ** (uppercase) = the conservative worst-case bound, "Δ ~ 400 ms", used to size
+  timeouts. The block time `Δ_block` is also 400 ms (Table 10), so Δ and `Δ_block`
+  coincide numerically but are different quantities.
 
 Constants, in `src/votor.rs`:
 
@@ -22,14 +22,14 @@ Constants, in `src/votor.rs`:
 | DELTA_MS | 80 | one round = one network delay; the per-batch yardstick |
 | DELTA_BOUND_MS | 400 | conservative network bound, for timeouts |
 | DELTA_BLOCK_MS | 400 | block time / per-slot production budget (Table 10) |
-| DELTA_TIMEOUT_MS | 3 * Delta = 1200 | 1 Delta to observe certs + 2 Delta for Rotor (Def 17) |
-| TIMEOUT_FIRST_SLOT_MS | Delta_timeout + Delta_block = 1600 | first-slot skip deadline |
+| DELTA_TIMEOUT_MS | 3Δ = 1200 | 1Δ to observe certs + 2Δ for Rotor (Def 17) |
+| TIMEOUT_FIRST_SLOT_MS | `Δ_timeout` + `Δ_block` = 1600 | first-slot skip deadline |
 | FINALIZE_FAST_MS | 80 | one round at >= 80% stake |
 | FINALIZE_SLOW_MS | 160 | two rounds at >= 60% stake |
 
-The trap: `Delta_timeout` is `3 * Delta` (the 400 ms bound), not `3 * delta` (the
-80 ms delay). Block production (banking_stage's job) is judged against `Delta_block`
-(400 ms); the smaller per-batch yardstick is one round (80 ms).
+The trap: `Δ_timeout` is 3Δ (the 400 ms bound), not 3δ (the 80 ms delay). Block
+production (banking_stage's job) is judged against `Δ_block` (400 ms); the smaller
+per-batch yardstick is one round (80 ms).
 
 ## The three jitter signatures (Part B lab)
 

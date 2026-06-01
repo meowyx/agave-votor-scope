@@ -31,26 +31,25 @@ From Alpenglow v1.1 (Section 2, Definition 17, Table 10). The thing that trips
 people up, and tripped me on the first pass, is that the paper uses two different
 delay symbols:
 
-- **delta** (lowercase): the actual network delay, "about 80 ms". One voting round
-  is one delta.
-- **Delta** (uppercase): the conservative worst-case bound, "Delta ~ 400 ms", used
-  to size timeouts.
+- **δ** (lowercase delta): the actual network delay, "about 80 ms". One voting round
+  is one δ.
+- **Δ** (uppercase delta): the conservative worst-case bound, "Δ ~ 400 ms", used to
+  size timeouts.
 
 They are different quantities, and the timeout is built on the big one:
 
 | symbol | value | meaning |
 |---|---|---|
-| delta | ~80 ms | one round (network delay); the per-batch yardstick |
-| Delta | ~400 ms | worst-case bound, used for timeouts |
-| Delta_block | 400 ms | block time, the per-slot production budget |
-| Delta_timeout | 3 * Delta = 1200 ms | skip-vote timeout |
-| Timeout(first slot) | 1600 ms | Delta_timeout + Delta_block |
+| δ | ~80 ms | one round (network delay); the per-batch yardstick |
+| Δ | ~400 ms | worst-case bound, used for timeouts |
+| `Δ_block` | 400 ms | block time, the per-slot production budget |
+| `Δ_timeout` | 3Δ = 1200 ms | skip-vote timeout |
+| Timeout(first slot) | 1600 ms | `Δ_timeout` + `Δ_block` |
 
-The trap: `Delta_timeout` is `3 * Delta` (the 400 ms bound), not `3 * delta` (the
-80 ms delay). I had it as `3 * delta` at first, which gives a far too small
-timeout. Block production is judged against `Delta_block` (400 ms); the smaller
-per-batch yardstick is one round (80 ms). The constants live in `src/votor.rs` and
-the harness prints them at startup.
+The trap: `Δ_timeout` is 3Δ (the 400 ms bound), not 3δ (the 80 ms delay). I had it
+as 3δ at first, which gives a far too small timeout. Block production is judged
+against `Δ_block` (400 ms); the smaller per-batch yardstick is one round (80 ms).
+The constants live in `src/votor.rs` and the harness prints them at startup.
 
 ## My approach
 
