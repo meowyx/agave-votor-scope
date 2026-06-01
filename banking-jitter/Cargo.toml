@@ -1,0 +1,30 @@
+[package]
+name = "banking-jitter"
+version = "0.1.0"
+edition = "2024"
+publish = false
+
+
+
+# NOTE: building this compiles a large part of agave and runs agave's build
+# scripts.
+[workspace]
+
+[lib]
+name = "banking_jitter"
+path = "src/lib.rs"
+
+[dev-dependencies]
+agave-banking-stage-ingress-types = { path = "../../agave/banking-stage-ingress-types", features = ["agave-unstable-api"] }
+agave-logger = { path = "../../agave/logger", features = ["agave-unstable-api"] }
+crossbeam-channel = "0.5.15"
+solana-core = { path = "../../agave/core", features = ["agave-unstable-api"] }
+solana-entry = { path = "../../agave/entry", features = ["agave-unstable-api", "dev-context-only-utils"] }
+solana-ledger = { path = "../../agave/ledger", features = ["agave-unstable-api", "dev-context-only-utils"] }
+solana-perf = { path = "../../agave/perf", features = ["agave-unstable-api"] }
+solana-poh = { path = "../../agave/poh", features = ["agave-unstable-api"] }
+solana-pubkey = { version = "4.2.0", features = ["rand"] }
+solana-runtime = { path = "../../agave/runtime", features = ["agave-unstable-api", "dev-context-only-utils"] }
+solana-runtime-transaction = { path = "../../agave/runtime-transaction", features = ["agave-unstable-api", "dev-context-only-utils"] }
+solana-system-transaction = "4.0.0"
+tokio = { version = "1.52.3", features = ["rt", "rt-multi-thread", "sync"] }

@@ -1,0 +1,4 @@
+# tokio-console needs the unstable task-tracing instrumentation compiled in.
+# Setting it here means plain `cargo run` works, no RUSTFLAGS env var to remember.
+[build]
+rustflags = ["--cfg", "tokio_unstable"]

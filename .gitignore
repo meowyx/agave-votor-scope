@@ -1,0 +1,17 @@
+# build output (any crate: root + banking-jitter)
+target/
+
+# Solana test scratch dir (FARF_DIR) created when the Part B test runs
+farf/
+
+# personal planning doc (not part of the submission)
+/plan.md
+
+# macOS
+.DS_Store
+
+# editor / IDE
+.idea/
+.vscode/
+.zed/
+*.swp
